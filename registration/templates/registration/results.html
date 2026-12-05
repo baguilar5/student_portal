@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Summary</title>
+</head>
+<body>
+    <h1>Student Registration Summary</h1>
+
+    <p><strong>Student Name:</strong> {{ student_name }}</p>
+    <p><strong>Student ID:</strong> {{ student_id }}</p>
+    <p><strong>Major:</strong> {{ major }}</p>
+    <p><strong>Class Standing:</strong> {{ class_standing }}</p>
+    <p><strong>Programming Languages:</strong> {{ languages }}</p>
+    <p><strong>Expected Graduation:</strong> {{ grad_year }}</p>
+    <p><strong>Comments:</strong> {{ comments }}</p>
+
+    <br>
+    <a href="{% url 'student_form' %}">Submit Another Response</a>
+</body>
+</html>

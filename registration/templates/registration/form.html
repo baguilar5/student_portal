@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Information Form</title>
+</head>
+<body>
+    <h1>Student Information Form</h1>
+
+    {% if error %}
+        <p style="color: red;"><strong>{{ error }}</strong></p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label for="student_name">Student Name:</label><br>
+            <input type="text" id="student_name" name="student_name">
+        </p>
+
+        <p>
+            <label for="student_id">Student ID:</label><br>
+            <input type="text" id="student_id" name="student_id">
+        </p>
+
+        <p>
+            <label for="major">Major:</label><br>
+            <select id="major" name="major">
+                <option value="Software Development">Software Development</option>
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Computer Science">Computer Science</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Class Standing:</label><br>
+            <input type="radio" id="freshman" name="class_standing" value="Freshman" checked>
+            <label for="freshman">Freshman</label><br>
+            <input type="radio" id="sophomore" name="class_standing" value="Sophomore">
+            <label for="sophomore">Sophomore</label><br>
+            <input type="radio" id="junior" name="class_standing" value="Junior">
+            <label for="junior">Junior</label><br>
+            <input type="radio" id="senior" name="class_standing" value="Senior">
+            <label for="senior">Senior</label>
+        </p>
+
+        <p>
+            <label>Programming Languages Known:</label><br>
+            <input type="checkbox" id="python" name="languages" value="Python">
+            <label for="python">Python</label><br>
+            <input type="checkbox" id="java" name="languages" value="Java">
+            <label for="java">Java</label><br>
+            <input type="checkbox" id="javascript" name="languages" value="JavaScript">
+            <label for="javascript">JavaScript</label><br>
+            <input type="checkbox" id="cpp" name="languages" value="C++">
+            <label for="cpp">C++</label>
+        </p>
+
+        <p>
+            <label for="grad_year">Expected Graduation Year:</label><br>
+            <input type="number" id="grad_year" name="grad_year" min="2026" max="2035" value="2027">
+        </p>
+
+        <p>
+            <label for="comments">Comments:</label><br>
+            <textarea id="comments" name="comments" rows="4" cols="40"></textarea>
+        </p>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
